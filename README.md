@@ -24,7 +24,7 @@
 
 ## Sobre mí
 
-Soy **Aurelio — Synnergy**, desarrollador web y especialista en marketing. Vivo y trabajo desde **Cuba**, donde construyo soluciones digitales con una perspectiva práctica: tecnología ligera, estrategia clara y comunicación que ayude a tomar mejores decisiones.
+Soy **Aurelio — Synnergy Dev**, desarrollador web y especialista en marketing. Vivo y trabajo desde **Cuba**, donde construyo soluciones digitales con una perspectiva práctica: tecnología ligera, estrategia clara y comunicación que ayude a tomar mejores decisiones.
 
 Me interesa conectar dos mundos que a menudo se trabajan por separado:
 
@@ -141,8 +141,6 @@ Este proyecto utiliza una base deliberadamente ligera:
 Synnergy Lab nace desde Cuba, pero está pensado para dialogar con el mundo. La visión es demostrar que una operación pequeña también puede trabajar con rigor, criterio y ambición internacional cuando combina aprendizaje continuo, herramientas adecuadas y una relación honesta con las personas a las que sirve.
 
 <div align="center">
-
-### Estrategia con propósito. Tecnología con criterio. Marketing que se puede sostener.
 
 <sub>Este repositorio evoluciona junto con Synnergy Lab.</sub>
 
