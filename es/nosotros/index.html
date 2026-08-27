@@ -93,7 +93,7 @@
 </head>
 <!-- El cuerpo define el contexto de página (home o interior) que aprovechan los estilos y scripts compartidos. -->
 
-<body class="page-inner">
+<body class="page-inner page-about">
   <!-- Encabezado reutilizable: conecta marca, navegación principal y cambio de idioma con la arquitectura completa del sitio. -->
   <site-header></site-header>
 
@@ -102,8 +102,7 @@
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>Un método para avanzar sin improvisar</h1>
-          <p class="eyebrow">Cómo trabaja Synnergy Lab</p>
+          <h1>Un método para evitar improvisar</h1>
           <p class="lead">Cada proyecto sigue una secuencia común: comprender, construir, activar y aprender. La
             profundidad cambia según el plan y el estado real de la empresa.</p>
           <div class="button-row">
@@ -126,7 +125,6 @@
 
     <section class="content-section" id="equipo">
       <div class="container section-heading">
-        <p class="section-kicker">Equipo</p>
         <h2>Nuestro equipo</h2>
       </div>
       <div class="container card-grid team-grid" id="dynamic-team" data-team-grid aria-busy="true">
@@ -136,7 +134,6 @@
 
     <section class="content-section" id="metodologia">
       <div class="container section-heading">
-        <p class="section-kicker">Flujo de trabajo</p>
         <h2>Cada fase prepara la siguiente</h2>
       </div>
       <div class="container process-flow" data-process-flow>
@@ -201,48 +198,66 @@
 
     <section class="content-section" id="herramientas">
       <div class="container section-heading">
-        <p class="section-kicker">Herramientas de trabajo</p>
         <h2>La metodología se adapta al problema, no al revés</h2>
       </div>
       <div class="container method-articles" data-method-articles>
         <article class="content-block method-article">
           <h3>FODA y benchmarking</h3>
           <p class="method-article__summary">Entender el negocio exige mirar hacia dentro y hacia fuera.</p>
+          <div class="method-article__details" id="metodo-foda" hidden>
+            <div class="method-article__details-inner">
+              <p>Un análisis FODA solo aporta valor cuando deja de ser una lista genérica de fortalezas y amenazas. En
+                Synnergy Lab se utiliza para identificar capacidades reales, limitaciones operativas y ventajas que
+                puedan convertirse en decisiones. El objetivo es separar lo que el negocio cree de sí mismo de aquello
+                que realmente puede sostener frente al mercado.</p>
+              <p>El benchmarking completa esa lectura mirando hacia fuera. No consiste en copiar a la competencia, sino
+                en entender cómo se posiciona el mercado, qué expectativas ya tiene el cliente y dónde existe espacio
+                para diferenciarse. Al cruzar ambos análisis se obtiene una base más sólida para decidir qué conservar,
+                qué corregir y dónde invertir recursos antes de ejecutar.</p>
+            </div>
+          </div>
           <button class="method-article__toggle" type="button" aria-expanded="false" aria-controls="metodo-foda">
             <span class="method-article__label">Leer más</span><span aria-hidden="true">+</span>
           </button>
-          <div class="method-article__details" id="metodo-foda" hidden>
-            <div class="method-article__details-inner">
-              <p>Un análisis FODA solo aporta valor cuando deja de ser una lista genérica de fortalezas y amenazas. En Synnergy Lab se utiliza para identificar capacidades reales, limitaciones operativas y ventajas que puedan convertirse en decisiones. El objetivo es separar lo que el negocio cree de sí mismo de aquello que realmente puede sostener frente al mercado.</p>
-              <p>El benchmarking completa esa lectura mirando hacia fuera. No consiste en copiar a la competencia, sino en entender cómo se posiciona el mercado, qué expectativas ya tiene el cliente y dónde existe espacio para diferenciarse. Al cruzar ambos análisis se obtiene una base más sólida para decidir qué conservar, qué corregir y dónde invertir recursos antes de ejecutar.</p>
-            </div>
-          </div>
         </article>
         <article class="content-block method-article">
           <h3>Customer Journey y funnel</h3>
-          <p class="method-article__summary">Cada acción debe responder a una etapa concreta del recorrido del cliente.</p>
+          <p class="method-article__summary">Cada acción debe responder a una etapa concreta del recorrido del cliente.
+          </p>
+          <div class="method-article__details" id="metodo-journey" hidden>
+            <div class="method-article__details-inner">
+              <p>El Customer Journey permite observar cómo cambia la necesidad de una persona desde que descubre una
+                marca hasta que decide comprar, repetir o recomendarla. Cada etapa contiene preguntas, fricciones y
+                expectativas diferentes. Por eso un mismo mensaje no debería intentar resolver simultáneamente
+                notoriedad, confianza y conversión.</p>
+              <p>El funnel convierte ese recorrido en una arquitectura operativa. Conecta contenido, anuncios, páginas,
+                formularios, seguimiento y ventas para que cada punto de contacto prepare el siguiente. El objetivo no
+                es construir embudos complicados, sino reducir pérdidas entre etapas y saber exactamente qué función
+                cumple cada activo dentro del sistema comercial.</p>
+            </div>
+          </div>
           <button class="method-article__toggle" type="button" aria-expanded="false" aria-controls="metodo-journey">
             <span class="method-article__label">Leer más</span><span aria-hidden="true">+</span>
           </button>
-          <div class="method-article__details" id="metodo-journey" hidden>
-            <div class="method-article__details-inner">
-              <p>El Customer Journey permite observar cómo cambia la necesidad de una persona desde que descubre una marca hasta que decide comprar, repetir o recomendarla. Cada etapa contiene preguntas, fricciones y expectativas diferentes. Por eso un mismo mensaje no debería intentar resolver simultáneamente notoriedad, confianza y conversión.</p>
-              <p>El funnel convierte ese recorrido en una arquitectura operativa. Conecta contenido, anuncios, páginas, formularios, seguimiento y ventas para que cada punto de contacto prepare el siguiente. El objetivo no es construir embudos complicados, sino reducir pérdidas entre etapas y saber exactamente qué función cumple cada activo dentro del sistema comercial.</p>
-            </div>
-          </div>
         </article>
         <article class="content-block method-article">
           <h3>Ciclos de aprendizaje</h3>
           <p class="method-article__summary">Ejecutar produce datos; analizarlos debe producir mejores decisiones.</p>
+          <div class="method-article__details" id="metodo-ciclos" hidden>
+            <div class="method-article__details-inner">
+              <p>Una campaña no termina cuando se publica. Desde ese momento comienza una fase distinta: observar qué
+                ocurrió, interpretar por qué ocurrió y distinguir una señal real de una fluctuación puntual. Métricas
+                aisladas rara vez explican el negocio; necesitan contexto, comparación y relación con los objetivos
+                definidos antes de ejecutar.</p>
+              <p>Los ciclos de aprendizaje convierten esa información en la siguiente decisión. Una hipótesis se
+                ejecuta, se mide y se ajusta mediante cambios controlados. Así, cada proyecto deja conocimiento
+                reutilizable en lugar de limitarse a producir entregables. La optimización deja de ser una reacción
+                improvisada y se convierte en una parte permanente del sistema.</p>
+            </div>
+          </div>
           <button class="method-article__toggle" type="button" aria-expanded="false" aria-controls="metodo-ciclos">
             <span class="method-article__label">Leer más</span><span aria-hidden="true">+</span>
           </button>
-          <div class="method-article__details" id="metodo-ciclos" hidden>
-            <div class="method-article__details-inner">
-              <p>Una campaña no termina cuando se publica. Desde ese momento comienza una fase distinta: observar qué ocurrió, interpretar por qué ocurrió y distinguir una señal real de una fluctuación puntual. Métricas aisladas rara vez explican el negocio; necesitan contexto, comparación y relación con los objetivos definidos antes de ejecutar.</p>
-              <p>Los ciclos de aprendizaje convierten esa información en la siguiente decisión. Una hipótesis se ejecuta, se mide y se ajusta mediante cambios controlados. Así, cada proyecto deja conocimiento reutilizable en lugar de limitarse a producir entregables. La optimización deja de ser una reacción improvisada y se convierte en una parte permanente del sistema.</p>
-            </div>
-          </div>
         </article>
       </div>
     </section>

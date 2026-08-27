@@ -77,7 +77,7 @@
     <!-- Hoja de estilos global: enlaza con la misma base visual usada por todos los HTML para mantener una identidad unificada. -->
     <link rel="stylesheet" href="../../assets/css/main.css" />
   </head>
-  <body class="page-inner">
+  <body class="page-inner page-agency">
     <site-header></site-header>
 
     <!-- Contenido principal: agrupa bloques funcionales de valor (hero + contenido) y sirve como referencia para accesibilidad. -->
@@ -88,51 +88,91 @@
           <!-- Mensaje principal del hero: título, contexto y narrativa alineada con el objetivo de esta página dentro del embudo. -->
           <div class="hero-copy">
             <h1>Estrategia, marca y ejecución bajo una misma dirección</h1>
-            <p class="eyebrow">Agencia de marketing estratégico</p>
             <p class="lead">Synnergy Lab nace en Cuba para elevar el estándar del marketing aplicado a mipymes y convertir acciones aisladas en sistemas capaces de impulsar el negocio.</p>
-            <!-- Acciones clave: conectan con rutas internas estratégicas (contacto, servicios, proyectos, etc.) para sostener la navegación. -->
-            <div class="button-row">
-              <a class="button button-primary" href="../servicios/">Explorar servicios</a>
-              <a class="button button-secondary" href="../contacto/">Solicitar diagnóstico</a>
-            </div>
           </div>
           <!-- Panel complementario del hero: resume beneficios/cobertura y refuerza lo expuesto en el bloque principal. -->
           <aside class="hero-panel card page-toc">
             <h2>En esta página</h2>
             <nav aria-label="Secciones de esta página"><ul class="feature-list">
-              <li><a href="#estrategia">Estrategia antes que ejecución</a></li>
-              <li><a href="#responsabilidad">Responsabilidad compartida</a></li>
-              <li><a href="#evidencia">Evidencia para decidir</a></li>
+              <li><a href="#origen">Origen</a></li>
+              <li><a href="#principios">Principios</a></li>
+              <li><a href="#direccion">Dirección</a></li>
             </ul></nav>
           </aside>
         </div>
       </section>
 
-      <!-- Sección de desarrollo: profundiza lo prometido en el hero con bloques modulares que mantienen el mismo sistema visual. -->
-      <section class="content-section">
-        <!-- Encabezado de sección: introduce el tema del bloque de tarjetas para que el contenido conserve jerarquía semántica. -->
+      <section class="content-section agency-section" id="origen">
+        <div class="container agency-story">
+          <div>
+            <h2>Un estándar que no depende del punto de partida</h2>
+          </div>
+          <div class="agency-story__body">
+            <p>Un estándar útil debe sostenerse aunque cambien los recursos, la madurez del negocio o el punto de partida. Por eso el trabajo comienza con criterios claros, prioridades explícitas y una metodología adaptable sin perder coherencia.</p>
+            <p>El contexto puede condicionar las herramientas y la velocidad, pero no la calidad del juicio, la preparación ni la estructura con que se toman decisiones.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section agency-section" id="principios">
         <div class="container section-heading">
-          <p class="section-kicker">Criterio de agencia</p>
-          <h2>El marketing aporta cuando responde al negocio</h2>
+          <h2>Criterio antes que actividad</h2>
         </div>
-        <!-- Rejilla de tarjetas: estructura información en unidades paralelas para facilitar lectura, comparación y escalabilidad. -->
-        <div class="container content-grid">
-          <!-- Tarjeta de contenido 1: bloque autocontenido que detalla un pilar específico y se integra con la narrativa general. -->
-          <article class="content-block" id="estrategia">
-            <h2>Estrategia antes que ejecución</h2>
-            <p>Ninguna acción importante comienza sin comprender el negocio, el mercado y el objetivo. Ejecutar sin dirección solo multiplica el ruido.</p>
+        <div class="container agency-principles">
+          <article class="agency-principle">
+            <h3>Estrategia antes que ejecución</h3>
+            <p>Primero se entiende el negocio, el mercado y el objetivo. Después se decide qué merece ser ejecutado.</p>
           </article>
-          <!-- Tarjeta de contenido 2: bloque autocontenido que detalla un pilar específico y se integra con la narrativa general. -->
-          <article class="content-block" id="responsabilidad">
-            <h2>Responsabilidad compartida</h2>
-            <p>La agencia aporta metodología y ejecución; la empresa aporta conocimiento, recursos y participación. El sistema necesita ambas partes.</p>
+          <article class="agency-principle">
+            <h3>El negocio como referencia</h3>
+            <p>Marca, contenido, ventas, campañas y medición deben responder a una misma realidad comercial.</p>
           </article>
-          <!-- Tarjeta de contenido 3: bloque autocontenido que detalla un pilar específico y se integra con la narrativa general. -->
-          <article class="content-block" id="evidencia">
-            <h2>Evidencia para decidir</h2>
-            <p>Los datos no decoran informes. Sirven para validar hipótesis, identificar fricciones y priorizar la siguiente decisión.</p>
+          <article class="agency-principle">
+            <h3>Evidencia para corregir</h3>
+            <p>Los datos validan hipótesis, revelan fricciones y orientan la siguiente decisión.</p>
+          </article>
+          <article class="agency-principle">
+            <h3>Claridad que deja capacidad</h3>
+            <p>Explicar el porqué forma parte del trabajo: una estrategia útil también mejora el criterio del cliente.</p>
+          </article>
+          <article class="agency-principle">
+            <h3>Responsabilidad compartida</h3>
+            <p>La agencia aporta método y ejecución; la empresa aporta conocimiento, recursos y participación.</p>
+          </article>
+          <article class="agency-principle">
+            <h3>Honestidad profesional</h3>
+            <p>La solución puede ser construir, corregir, simplificar, priorizar, posponer o recomendar no ejecutar.</p>
           </article>
         </div>
+      </section>
+
+      <section class="content-section agency-section agency-closing" id="direccion">
+        <div class="container section-heading">
+          <h2>Convertir acciones dispersas en sistemas que impulsan el negocio</h2>
+        </div>
+        <div class="container agency-pillars">
+          <article class="content-block">
+            <h3>Elevar el estándar</h3>
+            <p>Elevar el estándar del marketing aplicado a mipymes y transformar esfuerzos aislados en una dirección útil para crecer.</p>
+          </article>
+          <article class="content-block">
+            <h3>Diseñar para decidir mejor</h3>
+            <p>Crear estrategias, marcas y sistemas de marketing que ayuden a comunicar con claridad, generar oportunidades y convertir la inversión en resultados medibles.</p>
+          </article>
+          <article class="content-block">
+            <h3>Construir conocimiento aplicable</h3>
+            <p>Convertir lo aprendido en criterios y métodos reutilizables, al ritmo que permitan la evidencia, la capacidad y la madurez operativa.</p>
+          </article>
+        </div>
+        <div class="container button-row agency-closing__actions">
+          <a class="button button-primary" href="../servicios/">Explorar servicios</a>
+          <a class="button button-secondary" href="../contacto/">Solicitar diagnóstico</a>
+        </div>
+        <blockquote class="container agency-signature" aria-label="Firma de marca">
+          <p>Piensa. Luego crece.</p>
+          <p>Haz que funcione.</p>
+          <p>Nada al azar.</p>
+        </blockquote>
       </section>
     </main>
 

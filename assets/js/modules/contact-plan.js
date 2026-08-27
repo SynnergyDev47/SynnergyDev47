@@ -20,7 +20,6 @@
         plan: 'Plan',
         need: 'Primary need',
         context: 'Context and objective',
-        attempts: 'What has been tried',
         unspecified: 'Not specified'
       }
     : {
@@ -30,7 +29,6 @@
         plan: 'Plan',
         need: 'Necesidad principal',
         context: 'Contexto y objetivo',
-        attempts: 'Qué se ha intentado',
         unspecified: 'No especificado'
       };
 
@@ -64,10 +62,7 @@
       `${copy.need}: ${String(data.get('need')).trim()}`,
       '',
       `${copy.context}:`,
-      String(data.get('context')).trim(),
-      '',
-      `${copy.attempts}:`,
-      String(data.get('attempts')).trim() || copy.unspecified
+      String(data.get('context')).trim()
     ].join('\n');
 
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;

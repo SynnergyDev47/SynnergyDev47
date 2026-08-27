@@ -93,7 +93,7 @@
 </head>
 <!-- El cuerpo define el contexto de página (home o interior) que aprovechan los estilos y scripts compartidos. -->
 
-<body class="page-inner">
+<body class="page-inner page-about">
   <!-- Encabezado reutilizable: conecta marca, navegación principal y cambio de idioma con la arquitectura completa del sitio. -->
   <site-header></site-header>
 
@@ -104,8 +104,7 @@
       <div class="container hero-grid">
         <!-- Mensaje principal del hero: título, contexto y narrativa alineada con el objetivo de esta página dentro del embudo. -->
         <div class="hero-copy">
-          <h1>A method for moving forward without improvising</h1>
-          <p class="eyebrow">How Synnergy Lab works</p>
+          <h1>A method to avoid improvisation</h1>
           <p class="lead">Every project follows a shared sequence: understand, build, activate, and learn. The depth
             changes according to the plan and the company's actual situation.</p>
           <!-- Acciones clave: conectan con rutas internas estratégicas (contacto, servicios, proyectos, etc.) para sostener la navegación. -->
@@ -130,7 +129,6 @@
 
     <section class="content-section" id="team">
       <div class="container section-heading">
-        <p class="section-kicker">Team</p>
         <h2>Our team</h2>
       </div>
       <div class="container card-grid team-grid" id="dynamic-team" data-team-grid aria-busy="true">
@@ -141,7 +139,6 @@
     <section class="content-section" id="methodology">
       <!-- Encabezado de sección: introduce el tema del bloque de tarjetas para que el contenido conserve jerarquía semántica. -->
       <div class="container section-heading">
-        <p class="section-kicker">Workflow</p>
         <h2>Each phase prepares the next</h2>
       </div>
       <div class="container process-flow" data-process-flow>
@@ -205,48 +202,64 @@
 
     <section class="content-section" id="tools">
       <div class="container section-heading">
-        <p class="section-kicker">Working tools</p>
         <h2>The method adapts to the problem, not the other way around</h2>
       </div>
       <div class="container method-articles" data-method-articles>
         <article class="content-block method-article">
           <h3>SWOT and benchmarking</h3>
           <p class="method-article__summary">Understanding a business requires looking both inward and outward.</p>
+          <div class="method-article__details" id="method-swot" hidden>
+            <div class="method-article__details-inner">
+              <p>A SWOT analysis only becomes useful when it moves beyond a generic list of strengths and threats. At
+                Synnergy Lab, it helps identify real capabilities, operating constraints, and advantages that can guide
+                decisions. The aim is to separate what a business believes about itself from what it can genuinely
+                sustain in the market.</p>
+              <p>Benchmarking completes that view by looking outward. It is not about copying competitors, but
+                understanding how the market is positioned, what customers already expect, and where meaningful
+                differentiation is possible. Together, both analyses create a stronger basis for deciding what to
+                preserve, what to correct, and where to invest before execution begins.</p>
+            </div>
+          </div>
           <button class="method-article__toggle" type="button" aria-expanded="false" aria-controls="method-swot">
             <span class="method-article__label">Read more</span><span aria-hidden="true">+</span>
           </button>
-          <div class="method-article__details" id="method-swot" hidden>
-            <div class="method-article__details-inner">
-              <p>A SWOT analysis only becomes useful when it moves beyond a generic list of strengths and threats. At Synnergy Lab, it helps identify real capabilities, operating constraints, and advantages that can guide decisions. The aim is to separate what a business believes about itself from what it can genuinely sustain in the market.</p>
-              <p>Benchmarking completes that view by looking outward. It is not about copying competitors, but understanding how the market is positioned, what customers already expect, and where meaningful differentiation is possible. Together, both analyses create a stronger basis for deciding what to preserve, what to correct, and where to invest before execution begins.</p>
-            </div>
-          </div>
         </article>
         <article class="content-block method-article">
           <h3>Customer journey and funnel</h3>
           <p class="method-article__summary">Every action should serve a specific stage of the customer journey.</p>
+          <div class="method-article__details" id="method-journey" hidden>
+            <div class="method-article__details-inner">
+              <p>The customer journey shows how a person's needs change from discovering a brand to choosing to buy,
+                return, or recommend it. Each stage brings different questions, friction points, and expectations. One
+                message should not be expected to create awareness, earn trust, and drive conversion all at once.</p>
+              <p>The funnel turns that journey into an operating structure. It connects content, ads, pages, forms,
+                follow-up, and sales so each touchpoint prepares the next. The goal is not to build a complicated
+                funnel, but to reduce losses between stages and define exactly what every asset contributes to the
+                commercial system.</p>
+            </div>
+          </div>
           <button class="method-article__toggle" type="button" aria-expanded="false" aria-controls="method-journey">
             <span class="method-article__label">Read more</span><span aria-hidden="true">+</span>
           </button>
-          <div class="method-article__details" id="method-journey" hidden>
-            <div class="method-article__details-inner">
-              <p>The customer journey shows how a person's needs change from discovering a brand to choosing to buy, return, or recommend it. Each stage brings different questions, friction points, and expectations. One message should not be expected to create awareness, earn trust, and drive conversion all at once.</p>
-              <p>The funnel turns that journey into an operating structure. It connects content, ads, pages, forms, follow-up, and sales so each touchpoint prepares the next. The goal is not to build a complicated funnel, but to reduce losses between stages and define exactly what every asset contributes to the commercial system.</p>
-            </div>
-          </div>
         </article>
         <article class="content-block method-article">
           <h3>Learning cycles</h3>
           <p class="method-article__summary">Execution produces data; analysis should produce better decisions.</p>
+          <div class="method-article__details" id="method-learning" hidden>
+            <div class="method-article__details-inner">
+              <p>A campaign does not end when it goes live. That moment begins a different phase: observing what
+                happened, interpreting why, and separating a real signal from a temporary fluctuation. Isolated metrics
+                rarely explain a business; they need context, comparison, and a clear relationship to the objectives set
+                before execution.</p>
+              <p>Learning cycles turn that information into the next decision. A hypothesis is tested, measured, and
+                refined through controlled changes. Each project then leaves reusable knowledge instead of only
+                producing deliverables. Optimization becomes a permanent part of the system rather than an improvised
+                reaction.</p>
+            </div>
+          </div>
           <button class="method-article__toggle" type="button" aria-expanded="false" aria-controls="method-learning">
             <span class="method-article__label">Read more</span><span aria-hidden="true">+</span>
           </button>
-          <div class="method-article__details" id="method-learning" hidden>
-            <div class="method-article__details-inner">
-              <p>A campaign does not end when it goes live. That moment begins a different phase: observing what happened, interpreting why, and separating a real signal from a temporary fluctuation. Isolated metrics rarely explain a business; they need context, comparison, and a clear relationship to the objectives set before execution.</p>
-              <p>Learning cycles turn that information into the next decision. A hypothesis is tested, measured, and refined through controlled changes. Each project then leaves reusable knowledge instead of only producing deliverables. Optimization becomes a permanent part of the system rather than an improvised reaction.</p>
-            </div>
-          </div>
         </article>
       </div>
     </section>

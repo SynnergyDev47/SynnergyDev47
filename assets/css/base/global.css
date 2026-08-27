@@ -40,18 +40,6 @@ body,
     box-shadow 220ms ease;
 }
 
-/* Etiquetas tipo "kicker" que anteceden títulos de sección. */
-.eyebrow,
-.section-kicker {
-  margin-top: calc(var(--space-2xs) * 0.66);
-  margin-bottom: calc(var(--space-xs) * 0.66);
-  color: var(--color-accent);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 /* Tipografía de titulares principales y marca. */
 h1,
 h2,

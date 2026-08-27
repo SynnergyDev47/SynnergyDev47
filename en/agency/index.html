@@ -78,7 +78,7 @@
     <link rel="stylesheet" href="../../assets/css/main.css" />
   </head>
   <!-- El cuerpo define el contexto de página (home o interior) que aprovechan los estilos y scripts compartidos. -->
-  <body class="page-inner">
+  <body class="page-inner page-agency">
     <!-- Encabezado reutilizable: conecta marca, navegación principal y cambio de idioma con la arquitectura completa del sitio. -->
     <site-header></site-header>
 
@@ -90,51 +90,91 @@
           <!-- Mensaje principal del hero: título, contexto y narrativa alineada con el objetivo de esta página dentro del embudo. -->
           <div class="hero-copy">
             <h1>Strategy, brand, and execution under one direction</h1>
-            <p class="eyebrow">Strategic marketing agency</p>
             <p class="lead">Synnergy Lab was born in Cuba to raise the standard of marketing for SMEs and turn isolated actions into systems that can move the business forward.</p>
-            <!-- Acciones clave: conectan con rutas internas estratégicas (contacto, servicios, proyectos, etc.) para sostener la navegación. -->
-            <div class="button-row">
-              <a class="button button-primary" href="../services/">Explore services</a>
-              <a class="button button-secondary" href="../contact/">Request a diagnosis</a>
-            </div>
           </div>
           <!-- Panel complementario del hero: resume beneficios/cobertura y refuerza lo expuesto en el bloque principal. -->
           <aside class="hero-panel card page-toc">
             <h2>On this page</h2>
             <nav aria-label="Sections on this page"><ul class="feature-list">
-              <li><a href="#strategy">Strategy before execution</a></li>
-              <li><a href="#responsibility">Shared responsibility</a></li>
-              <li><a href="#evidence">Evidence for decisions</a></li>
+              <li><a href="#origin">Origin</a></li>
+              <li><a href="#principles">Principles</a></li>
+              <li><a href="#direction">Direction</a></li>
             </ul></nav>
           </aside>
         </div>
       </section>
 
-      <!-- Sección de desarrollo: profundiza lo prometido en el hero con bloques modulares que mantienen el mismo sistema visual. -->
-      <section class="content-section">
-        <!-- Encabezado de sección: introduce el tema del bloque de tarjetas para que el contenido conserve jerarquía semántica. -->
+      <section class="content-section agency-section" id="origin">
+        <div class="container agency-story">
+          <div>
+            <h2>A standard that does not depend on the starting point</h2>
+          </div>
+          <div class="agency-story__body">
+            <p>A useful standard must hold even when resources, business maturity, or the starting point change. That is why the work begins with clear criteria, explicit priorities, and a methodology that adapts without losing coherence.</p>
+            <p>Context may shape the tools and pace, but not the quality of judgment, preparation, or the structure used to make decisions.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section agency-section" id="principles">
         <div class="container section-heading">
-          <p class="section-kicker">Agency criteria</p>
-          <h2>Marketing creates value when it serves the business</h2>
+          <h2>Judgment before activity</h2>
         </div>
-        <!-- Rejilla de tarjetas: estructura información en unidades paralelas para facilitar lectura, comparación y escalabilidad. -->
-        <div class="container content-grid">
-          <!-- Tarjeta de contenido 1: bloque autocontenido que detalla un pilar específico y se integra con la narrativa general. -->
-          <article class="content-block" id="strategy">
-            <h2>Strategy before execution</h2>
-            <p>No important action begins before the business, market, and objective are understood. Execution without direction only multiplies noise.</p>
+        <div class="container agency-principles">
+          <article class="agency-principle">
+            <h3>Strategy before execution</h3>
+            <p>First we understand the business, market, and objective. Then we decide what deserves to be executed.</p>
           </article>
-          <!-- Tarjeta de contenido 2: bloque autocontenido que detalla un pilar específico y se integra con la narrativa general. -->
-          <article class="content-block" id="responsibility">
-            <h2>Shared responsibility</h2>
-            <p>The agency brings methodology and execution; the company brings knowledge, resources, and participation. The system needs both.</p>
+          <article class="agency-principle">
+            <h3>The business as reference</h3>
+            <p>Brand, content, sales, campaigns, and measurement must respond to the same commercial reality.</p>
           </article>
-          <!-- Tarjeta de contenido 3: bloque autocontenido que detalla un pilar específico y se integra con la narrativa general. -->
-          <article class="content-block" id="evidence">
-            <h2>Evidence for decisions</h2>
-            <p>Data does not decorate reports. It validates hypotheses, reveals friction, and helps prioritize the next decision.</p>
+          <article class="agency-principle">
+            <h3>Evidence for correction</h3>
+            <p>Data validates hypotheses, reveals friction, and guides the next decision.</p>
+          </article>
+          <article class="agency-principle">
+            <h3>Clarity that builds capacity</h3>
+            <p>Explaining why is part of the work: a useful strategy also sharpens the client's judgment.</p>
+          </article>
+          <article class="agency-principle">
+            <h3>Shared responsibility</h3>
+            <p>The agency brings method and execution; the company brings knowledge, resources, and participation.</p>
+          </article>
+          <article class="agency-principle">
+            <h3>Professional honesty</h3>
+            <p>The right solution may be to build, correct, simplify, prioritize, postpone, or recommend not executing.</p>
           </article>
         </div>
+      </section>
+
+      <section class="content-section agency-section agency-closing" id="direction">
+        <div class="container section-heading">
+          <h2>Turning scattered actions into systems that move the business forward</h2>
+        </div>
+        <div class="container agency-pillars">
+          <article class="content-block">
+            <h3>Raise the standard</h3>
+            <p>Raise the standard of marketing for SMEs and turn isolated efforts into a useful direction for growth.</p>
+          </article>
+          <article class="content-block">
+            <h3>Design for better decisions</h3>
+            <p>Create strategies, brands, and marketing systems that help businesses communicate clearly, generate opportunities, and turn investment into measurable results.</p>
+          </article>
+          <article class="content-block">
+            <h3>Build applicable knowledge</h3>
+            <p>Turn what is learned into reusable criteria and methods, at the pace supported by evidence, capacity, and operational maturity.</p>
+          </article>
+        </div>
+        <div class="container button-row agency-closing__actions">
+          <a class="button button-primary" href="../services/">Explore services</a>
+          <a class="button button-secondary" href="../contact/">Request a diagnosis</a>
+        </div>
+        <blockquote class="container agency-signature" aria-label="Brand signature">
+          <p>Think. Then grow.</p>
+          <p>Make it work.</p>
+          <p>Nothing left to chance.</p>
+        </blockquote>
       </section>
     </main>
 

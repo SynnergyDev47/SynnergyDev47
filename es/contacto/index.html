@@ -85,19 +85,20 @@
 
   <!-- Contenido principal: agrupa bloques funcionales de valor (hero + contenido) y sirve como referencia para accesibilidad. -->
   <main id="main-content" class="contact-page">
-    <section class="contact-intro">
-      <div class="container contact-intro__copy">
-        <p class="eyebrow">Contacto</p>
-        <h1>Primero, entendamos qué necesita tu negocio</h1>
-        <p class="lead">Cuéntanos el contexto, el objetivo y qué se ha intentado. Esa información permite llegar a la primera conversación con una dirección más clara.</p>
+    <div class="container contact-layout">
+        <section class="contact-intro">
+          <div class="contact-intro__inner">
+        <div class="contact-intro__copy">
+          <h1>Primero, entendamos qué necesita tu negocio</h1>
+          <p class="lead">Cuéntanos el contexto y el objetivo. Esa información permite llegar a la primera conversación con una dirección más clara.</p>
+        </div>
       </div>
     </section>
 
     <section class="contact-form-section" aria-labelledby="contact-form-title">
-      <div class="container contact-layout">
+      <div class="contact-form-wrap">
         <form class="card contact-form" id="contact-inquiry-form">
           <div class="contact-form__heading">
-            <p class="section-kicker">Consulta con contexto</p>
             <h2 id="contact-form-title">Cuéntanos qué necesita el negocio</h2>
             <p>Un poco de contexto permite llegar a la primera conversación con una dirección más clara.</p>
           </div>
@@ -139,40 +140,35 @@
               <textarea id="contact-context" name="context" rows="5" aria-describedby="contact-context-help" required></textarea>
               <p class="form-note" id="contact-context-help">Basta con explicar brevemente el contexto, el objetivo y la principal dificultad.</p>
             </div>
-            <div class="form-field form-field--full">
-              <label for="contact-attempts">¿Qué se ha intentado hasta ahora?</label>
-              <textarea id="contact-attempts" name="attempts" rows="3" aria-describedby="contact-attempts-help"></textarea>
-              <p class="form-note" id="contact-attempts-help">Opcional. Ayuda a evitar repetir acciones que ya se han probado.</p>
-            </div>
           </div>
 
           <button class="button button-primary contact-form__submit" type="submit">Continuar en WhatsApp</button>
           <p class="contact-form__privacy">Los datos no se almacenan ni se envían antes de continuar hacia WhatsApp.</p>
         </form>
 
+      </div>
+    </section>
         <aside class="contact-channels" aria-labelledby="direct-contact-title">
-          <p class="section-kicker">Vía rápida</p>
-          <h2 id="direct-contact-title">Contacto directo</h2>
-          <p>Si todavía no necesitas estructurar la consulta, puedes iniciar una conversación directamente.</p>
+          <div class="contact-channels__copy">
+            <h2 id="direct-contact-title">Contacto directo</h2>
+          </div>
           <div class="button-row">
             <a class="button button-primary" href="https://wa.me/5355172713?text=Hola%2C%20quiero%20hablar%20sobre%20los%20servicios%20de%20Synnergy%20Lab." target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
             <a class="button button-secondary" href="mailto:synnergydev@gmail.com">Enviar un email</a>
           </div>
         </aside>
-      </div>
-    </section>
 
     <section class="contact-signals" aria-labelledby="contact-signals-title">
-      <div class="container section-heading">
-        <p class="section-kicker">Cuándo escribirnos</p>
+      <div class="section-heading">
         <h2 id="contact-signals-title">Tres señales de que hace falta una intervención</h2>
       </div>
-      <div class="container content-grid">
+      <div class="content-grid">
         <article class="content-block"><h3>Acciones sin dirección</h3><p>Las acciones están dispersas y no se sabe qué papel cumple cada una.</p></article>
         <article class="content-block"><h3>Una marca desactualizada</h3><p>La oferta evolucionó, pero la identidad o el mensaje todavía cuentan una historia anterior.</p></article>
         <article class="content-block"><h3>Un lanzamiento importante</h3><p>La iniciativa necesita funnel, mensajes, activos y medición coordinados.</p></article>
       </div>
     </section>
+    </div>
   </main>
 
   <site-footer></site-footer>

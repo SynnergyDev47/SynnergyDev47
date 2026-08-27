@@ -11,6 +11,8 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let activeIndex = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
     let transitionTimer;
+    let autoplayTimer;
+    const autoplayDelay = 7000;
 
     const showPanel = (nextIndex, moveFocus = false) => {
       if (nextIndex === activeIndex || nextIndex < 0 || nextIndex >= tabs.length) return;
@@ -43,12 +45,27 @@
 
       activeIndex = nextIndex;
       if (moveFocus) tabs[nextIndex].focus();
-      tabs[nextIndex].scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      if (moveFocus) {
+        tabs[nextIndex].scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      }
+    };
+
+    const restartAutoplay = () => {
+      window.clearTimeout(autoplayTimer);
+      if (reducedMotion.matches || document.hidden || tabs.length < 2) return;
+
+      autoplayTimer = window.setTimeout(() => {
+        showPanel((activeIndex + 1) % tabs.length);
+        restartAutoplay();
+      }, autoplayDelay);
     };
 
     tabs.forEach((tab, index) => {
       tab.tabIndex = index === activeIndex ? 0 : -1;
-      tab.addEventListener('click', () => showPanel(index));
+      tab.addEventListener('click', () => {
+        showPanel(index);
+        restartAutoplay();
+      });
       tab.addEventListener('keydown', (event) => {
         const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
         if (!keys.includes(event.key)) return;
@@ -60,6 +77,7 @@
         if (event.key === 'Home') nextIndex = 0;
         if (event.key === 'End') nextIndex = tabs.length - 1;
         showPanel(nextIndex, true);
+        restartAutoplay();
       });
     });
 
@@ -72,111 +90,185 @@
     if (initialPanelIndex >= 0 && initialPanelIndex !== activeIndex) {
       showPanel(initialPanelIndex);
     }
+
+    document.addEventListener('visibilitychange', restartAutoplay);
+    reducedMotion.addEventListener?.('change', restartAutoplay);
+    restartAutoplay();
   }
 
-  const setupTeamCards = () => {
-    const teamGrid = document.querySelector('[data-team-grid]');
-    if (!teamGrid || teamGrid.dataset.interactionsReady === 'true') return;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const layoutDuration = 460;
+  const expansionDuration = 540;
 
-    const cards = Array.from(teamGrid.querySelectorAll('.team-card'));
-    if (!cards.length) return;
-    teamGrid.dataset.interactionsReady = 'true';
-    const hideTimers = new WeakMap();
-    const transitionDuration = 540;
+  const animateReorder = (items, updateLayout) => {
+    if (motionPreference.matches || typeof items[0]?.animate !== 'function') {
+      updateLayout();
+      return;
+    }
 
-    const closeCard = (card, restoreFocus = false) => {
-      const button = card.querySelector('.team-card__toggle');
-      const details = card.querySelector('.team-card__details');
-      if (!button || !details) return;
-      window.clearTimeout(hideTimers.get(details));
-      const wasOpen = button.getAttribute('aria-expanded') === 'true';
-      card.classList.remove('is-expanded');
-      button.setAttribute('aria-expanded', 'false');
-      if (wasOpen) {
-        const timer = window.setTimeout(() => {
-          if (button.getAttribute('aria-expanded') === 'false') details.hidden = true;
-        }, transitionDuration);
-        hideTimers.set(details, timer);
-      }
-      if (restoreFocus) button.focus();
+    const firstRects = new Map(items.map((item) => [item, item.getBoundingClientRect()]));
+    updateLayout();
+
+    items.forEach((item) => {
+      const first = firstRects.get(item);
+      const last = item.getBoundingClientRect();
+      const deltaX = first.left - last.left;
+      const deltaY = first.top - last.top;
+      if (!deltaX && !deltaY) return;
+
+      item.animate(
+        [
+          { transform: `translate(${deltaX}px, ${deltaY}px)` },
+          { transform: 'translate(0, 0)' }
+        ],
+        {
+          duration: layoutDuration,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+      );
+    });
+  };
+
+  const setupExpandableGroup = ({
+    container,
+    itemSelector,
+    buttonSelector,
+    detailsSelector,
+    labelSelector,
+    labels,
+    readyKey,
+    exclusive = true,
+    promote = true,
+    scrollOnOpen = true
+  }) => {
+    if (!container || container.dataset[readyKey] === 'true') return;
+
+    const items = Array.from(container.querySelectorAll(itemSelector));
+    if (!items.length) return;
+    container.dataset[readyKey] = 'true';
+    let operationId = 0;
+
+    const updateLabel = (item, state) => {
+      if (!labelSelector || !labels) return;
+      const label = item.querySelector(labelSelector);
+      if (label) label.textContent = labels[state];
     };
 
-    cards.forEach((card) => {
-      const button = card.querySelector('.team-card__toggle');
-      const details = card.querySelector('.team-card__details');
+    const closeItem = (item, restoreFocus = false) => new Promise((resolve) => {
+      const button = item.querySelector(buttonSelector);
+      const details = item.querySelector(detailsSelector);
+      if (!button || !details) {
+        resolve();
+        return;
+      }
+
+      const wasOpen = button.getAttribute('aria-expanded') === 'true';
+      item.classList.remove('is-expanded');
+      button.setAttribute('aria-expanded', 'false');
+      updateLabel(item, 'open');
+
+      const finishClosing = () => {
+        details.hidden = true;
+        if (promote) {
+          animateReorder(items, () => item.classList.remove('is-promoted'));
+        } else {
+          item.classList.remove('is-promoted');
+        }
+        if (restoreFocus) button.focus();
+        resolve();
+      };
+
+      if (!wasOpen || motionPreference.matches) {
+        finishClosing();
+      } else {
+        window.setTimeout(finishClosing, expansionDuration);
+      }
+    });
+
+    const openItem = async (item, token) => {
+      const currentItem = exclusive
+        ? items.find((candidate) => candidate.querySelector(buttonSelector)?.getAttribute('aria-expanded') === 'true')
+        : null;
+      if (currentItem && currentItem !== item) await closeItem(currentItem);
+      if (token !== operationId) return;
+
+      const button = item.querySelector(buttonSelector);
+      const details = item.querySelector(detailsSelector);
       if (!button || !details) return;
 
-      button.addEventListener('click', () => {
-        const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
-        cards.forEach((otherCard) => closeCard(otherCard));
-        if (!shouldOpen) return;
+      if (promote) animateReorder(items, () => item.classList.add('is-promoted'));
+      button.setAttribute('aria-expanded', 'true');
+      updateLabel(item, 'close');
+      details.hidden = false;
 
-        window.clearTimeout(hideTimers.get(details));
-        button.setAttribute('aria-expanded', 'true');
-        details.hidden = false;
+      requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => card.classList.add('is-expanded'));
+          item.classList.add('is-expanded');
+          if (scrollOnOpen) {
+            window.setTimeout(() => {
+              item.scrollIntoView({
+                behavior: motionPreference.matches ? 'auto' : 'smooth',
+                block: 'start'
+              });
+            }, motionPreference.matches ? 0 : layoutDuration);
+          }
         });
+      });
+    };
+
+    items.forEach((item) => {
+      const button = item.querySelector(buttonSelector);
+      if (!button) return;
+
+      button.addEventListener('click', async () => {
+        const token = ++operationId;
+        const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+        if (shouldOpen) {
+          await openItem(item, token);
+        } else {
+          await closeItem(item);
+        }
       });
     });
 
-    teamGrid.addEventListener('keydown', (event) => {
+    container.addEventListener('keydown', async (event) => {
       if (event.key !== 'Escape') return;
-      const expandedCard = teamGrid.querySelector('.team-card.is-expanded');
-      if (expandedCard) closeCard(expandedCard, true);
+      const eventItem = event.target.closest?.(itemSelector);
+      const expandedItem = eventItem?.querySelector(buttonSelector)?.getAttribute('aria-expanded') === 'true'
+        ? eventItem
+        : items.find((item) => item.querySelector(buttonSelector)?.getAttribute('aria-expanded') === 'true');
+      if (!expandedItem) return;
+      ++operationId;
+      event.preventDefault();
+      await closeItem(expandedItem, true);
+    });
+  };
+
+  const setupTeamCards = () => {
+    setupExpandableGroup({
+      container: document.querySelector('[data-team-grid]'),
+      itemSelector: '.team-card',
+      buttonSelector: '.team-card__toggle',
+      detailsSelector: '.team-card__details',
+      readyKey: 'teamInteractionsReady'
     });
   };
 
   setupTeamCards();
   document.addEventListener('team-cards-rendered', setupTeamCards);
 
-  const methodArticles = document.querySelector('[data-method-articles]');
-  if (methodArticles) {
-    const articles = Array.from(methodArticles.querySelectorAll('.method-article'));
-    const hideTimers = new WeakMap();
-    const transitionDuration = 520;
-    const labels = document.documentElement.lang.startsWith('en')
+  setupExpandableGroup({
+    container: document.querySelector('[data-method-articles]'),
+    itemSelector: '.method-article',
+    buttonSelector: '.method-article__toggle',
+    detailsSelector: '.method-article__details',
+    labelSelector: '.method-article__label',
+    labels: document.documentElement.lang.startsWith('en')
       ? { open: 'Read more', close: 'Close' }
-      : { open: 'Leer más', close: 'Cerrar' };
-
-    const closeArticle = (article) => {
-      const button = article.querySelector('.method-article__toggle');
-      const details = article.querySelector('.method-article__details');
-      const label = article.querySelector('.method-article__label');
-      if (!button || !details || !label) return;
-
-      window.clearTimeout(hideTimers.get(details));
-      const wasOpen = button.getAttribute('aria-expanded') === 'true';
-      article.classList.remove('is-expanded');
-      button.setAttribute('aria-expanded', 'false');
-      label.textContent = labels.open;
-      if (wasOpen) {
-        const timer = window.setTimeout(() => {
-          if (button.getAttribute('aria-expanded') === 'false') details.hidden = true;
-        }, transitionDuration);
-        hideTimers.set(details, timer);
-      }
-    };
-
-    articles.forEach((article) => {
-      const button = article.querySelector('.method-article__toggle');
-      const details = article.querySelector('.method-article__details');
-      const label = article.querySelector('.method-article__label');
-      if (!button || !details || !label) return;
-
-      button.addEventListener('click', () => {
-        const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
-        articles.forEach((otherArticle) => closeArticle(otherArticle));
-        if (!shouldOpen) return;
-
-        window.clearTimeout(hideTimers.get(details));
-        button.setAttribute('aria-expanded', 'true');
-        label.textContent = labels.close;
-        details.hidden = false;
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => article.classList.add('is-expanded'));
-        });
-      });
-    });
-  }
+      : { open: 'Leer más', close: 'Cerrar' },
+    readyKey: 'methodInteractionsReady',
+    exclusive: false,
+    promote: false,
+    scrollOnOpen: true
+  });
 })();
