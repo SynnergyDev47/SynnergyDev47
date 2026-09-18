@@ -1,7 +1,5 @@
 <div align="center">
 
-# Synnergy Lab
-
 ### Estrategia, tecnología y marketing para construir negocios digitales con sentido
 
 <p>
