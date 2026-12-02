@@ -128,13 +128,23 @@ Este proyecto utiliza una base deliberadamente ligera:
 | Casos y testimonios | ⏳ Se añadirán cuando estén validados |
 | Analítica y formulario | 🔧 En desarrollo |
 
+## Preparación de publicación
+
+La web ya cuenta con un mínimo publicable aceptable. Antes de subirla se requieren únicamente revisiones menores, una comprobación final y la contratación de infraestructura.
+
+- La publicación continúa siendo una prioridad de Synnergy Lab, sin fecha límite rígida.
+- Hostinger Premium todavía no está contratado; la intención actual es contratarlo por un año.
+- El dominio gratuito incluido se reservará para Synnergy Lab.
+- El mismo hosting podrá alojar posteriormente la landing y la aplicación online de CubaGym, sin convertir este repositorio en el proyecto CubaGym.
+- Dominio, hosting y despliegue no se consideran completados hasta verificar compra, titularidad, DNS y resultado publicado.
+
 ## Próximos pasos
 
-1. Incorporar los recursos definitivos de identidad visual.
-2. Documentar casos reales y testimonios con evidencia verificable.
-3. Completar el flujo de contacto y su medición de extremo a extremo.
-4. Añadir Open Graph, datos estructurados y sitemap XML.
-5. Seguir mejorando rendimiento, accesibilidad y experiencia móvil.
+1. Resolver los cambios menores que impiden la publicación inmediata.
+2. Ejecutar la comprobación final de contenido, navegación, responsive y accesibilidad.
+3. Contratar dominio y Hostinger por un año, verificando titularidad y recuperación.
+4. Publicar el mínimo viable y comprobar DNS, HTTPS, idiomas y formularios.
+5. Continuar después con analítica, evidencia de casos, Open Graph, datos estructurados y sitemap XML.
 
 ## Una idea para seguir construyendo
 
